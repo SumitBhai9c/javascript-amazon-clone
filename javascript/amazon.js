@@ -1,8 +1,14 @@
 
-import {cart} from '../data/cart.js';
-let productsHTML='';
-products.forEach((product)=>{
-  productsHTML+=`
+import { cart, addToCart } from '../data/cart.js';
+import { products } from '../data/products.js'
+
+// import  as cartModule from '../data/cart.js'
+// cartModule.cart
+// cartModule.addToCart
+
+let productsHTML = '';
+products.forEach((product) => {
+  productsHTML += `
    <div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -15,14 +21,14 @@ products.forEach((product)=>{
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${(product.rating.stars)*10}.png">
+              src="images/ratings/rating-${(product.rating.stars) * 10}.png">
             <div class="product-rating-count link-primary">
               ${product.rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            $${(product.priceCents/100).toFixed(2)}
+            $${(product.priceCents / 100).toFixed(2)}
           </div>
 
           <div class="product-quantity-container">
@@ -56,58 +62,56 @@ products.forEach((product)=>{
   `
 })
 
-document.querySelector(".js-product-grid").innerHTML=productsHTML;
+document.querySelector(".js-product-grid").innerHTML = productsHTML;
+
 let timeouts;
- let previousId;
-document.querySelectorAll(".js-add-to-cart").forEach((button)=>{
-  button.addEventListener('click',()=>{
-  // const productId=(button.dataset).productId;
-  
+let previousId;
 
-  const{productId}=button.dataset;
-  let matchingItem;
-  let quantity;
-    cart.forEach((item)=>{
-      if(productId===item.productId){
-       matchingItem=item;
-      }
-    })
-    if(matchingItem){
-      matchingItem.quantity+=parseInt(document.querySelector(`.js-quantity-selector-${productId}`).value);
-    }
-    else{
-  cart.push({
-    productId,
-    quantity:parseInt(document.querySelector(`.js-quantity-selector-${productId}`).value)
 
+
+function updateCartQuantity() {
+  let cartQuantity = 0;
+  cart.forEach((item) => {
+    cartQuantity += item.quantity;
   })
-    }
 
-let cartQuantity=0;
-cart.forEach((item)=>{
-  cartQuantity+=item.quantity;
-})
-if(productId==previousId){
-  clearTimeout(timeouts);
+
+  document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
 }
 
-document.querySelector(".js-cart-quantity").innerHTML=cartQuantity;
-let addedelemnt=document.querySelector(`.js-added-${productId}`);
-addedelemnt.classList.add("js-add");
+function addedMessage(productId) {
+  if (productId == previousId) {
+    clearTimeout(timeouts);
+  }
 
- timeouts= setTimeout(() => {
-  addedelemnt.classList.remove("js-add");
-  
-},2000);
 
-    previousId= `${productId}`;
-})
-  
+  let addedelemnt = document.querySelector(`.js-added-${productId}`);
+  addedelemnt.classList.add("js-add");
+
+  timeouts = setTimeout(() => {
+    addedelemnt.classList.remove("js-add");
+
+  }, 2000);
+
+  previousId = `${productId}`;
 }
- 
+document.querySelectorAll(".js-add-to-cart").forEach((button) => {
+  button.addEventListener('click', () => {
+    // const productId=(button.dataset).productId;
+    const { productId } = button.dataset;
+    addToCart(productId);
+    updateCartQuantity();
+    addedMessage(productId);
+  })
+}
 )
 
 
 
 
-       
+
+
+
+
+
+
