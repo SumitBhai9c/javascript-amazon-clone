@@ -2,7 +2,7 @@
 import { cart, addToCart } from '../data/cart.js';
 import { products } from '../data/products.js'
 import { formatCurrency } from "./utils/money.js";
-
+import { calculateCartQuantity } from '../data/cart.js';
 // import  as cartModule from '../data/cart.js'
 // cartModule.cart
 // cartModule.addToCart
@@ -68,17 +68,17 @@ document.querySelector(".js-product-grid").innerHTML = productsHTML;
 let timeouts;
 let previousId;
 
-
-
-function updateCartQuantity() {
-  let cartQuantity = 0;
-  cart.forEach((item) => {
-    cartQuantity += item.quantity;
-  })
-
-
-  document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
+function updateCartQuantity(){
+  const cartQuantity=calculateCartQuantity();
+   if(cartQuantity===0){
+document.querySelector(".js-cart-quantity").innerHTML=" ";
+ }
+else{
+  document.querySelector(".js-cart-quantity").innerHTML=cartQuantity;
+}  
 }
+
+
 
 function addedMessage(productId) {
   if (productId == previousId) {
@@ -101,12 +101,12 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
     // const productId=(button.dataset).productId;
     const { productId } = button.dataset;
     addToCart(productId);
-    updateCartQuantity();
+   updateCartQuantity();
     addedMessage(productId);
   })
 }
 )
-
+updateCartQuantity();
 
 
 

@@ -1,7 +1,7 @@
 import { cart , removeFromCart} from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
-
+import { calculateCartQuantity } from "../data/cart.js";
 let cartSummaryHtml='';
 cart.forEach((cartItem)=>{
   const productId=cartItem.productId;
@@ -98,6 +98,13 @@ document.querySelector(".js-order-summary").innerHTML=cartSummaryHtml;
     removeFromCart(productId);
     const container=document.querySelector(`.js-cart-item-container-${productId}`);
    container.remove();
+   getcartQuantity(); 
   })
 })
-    
+function getcartQuantity(){
+   let totalQuantity=calculateCartQuantity();
+   document.querySelector(".js-Total-quantity").innerHTML=`${totalQuantity} item`;
+   }
+   getcartQuantity();  
+
+ 

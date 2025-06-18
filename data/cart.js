@@ -46,3 +46,14 @@ cart.forEach((cartItem)=>{
 cart=newCart;
 saveToStorage();
 }
+
+
+ export function calculateCartQuantity(){
+  let cartQuantity=0 ;
+  cart.forEach((item) => {
+    cartQuantity += item.quantity;
+  })
+return cartQuantity;
+}
+
+
