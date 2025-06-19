@@ -1,7 +1,8 @@
-import { cart , removeFromCart} from "../data/cart.js";
+import { cart , removeFromCart, updateQuantity} from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import { calculateCartQuantity } from "../data/cart.js";
+
 let cartSummaryHtml='';
 cart.forEach((cartItem)=>{
   const productId=cartItem.productId;
@@ -32,15 +33,15 @@ cartSummaryHtml+=  `
           </div>
           <div class="product-quantity">
             <span>
-              Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+              Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}">${cartItem.quantity}</span>
             </span>
             <span class="update-quantity-link link-primary " data-product-id="${matchingProduct.id}">
               Update
             </span>
             <span>
-              <input class="quantity-input">
+              <input class="quantity-input js-save-quantity-input-${matchingProduct.id}">
             </span>
-            <span class="save-quantity-link" data-product-id="${matchingProduct.id}">
+            <span class="save-quantity-link " data-product-id="${matchingProduct.id}">
               Save
             </span>
             <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
@@ -107,6 +108,7 @@ document.querySelector(".js-order-summary").innerHTML=cartSummaryHtml;
    getcartQuantity(); 
   })
 })
+
 function getcartQuantity(){
    let totalQuantity=calculateCartQuantity();
    document.querySelector(".js-Total-quantity").innerHTML=`${totalQuantity} item`;
@@ -120,10 +122,21 @@ function getcartQuantity(){
    cartContainer.classList.add("is-editing-quantity");
   });
  });
+
 document.querySelectorAll(".save-quantity-link").forEach((link)=>{
   link.addEventListener('click',()=>{
     const productId=link.dataset.productId;
        const cartContainer=document.querySelector(`.js-cart-item-container-${productId}`);
        cartContainer.classList.remove("is-editing-quantity");
+       const newQuantity=Number(document.querySelector(`.js-save-quantity-input-${productId}`).value);
+      updateQuantity(productId,newQuantity);
+      if(newQuantity>0 && newQuantity<=1000){
+        getcartQuantity();
+      document.querySelector(`.js-quantity-label-${productId}`).innerHTML=newQuantity;
+      }
+      else{
+        alert("Enter the quantity in the range of 1 to 1000");
+      }
+      
   })
 })
