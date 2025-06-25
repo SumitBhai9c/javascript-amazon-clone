@@ -1,4 +1,4 @@
-import { formatCurrency } from "../javascript/utils/money.js";
+import { formatCurrency } from "../../javascript/utils/money.js";
 
 describe('test suit: formatCurrency', ()=>{
 it('convert cents into doller',()=>{
