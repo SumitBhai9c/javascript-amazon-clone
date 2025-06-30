@@ -1,4 +1,4 @@
-import { formatCurrency } from "../javascript/utils/money.js";
+import { formatCurrency } from "../../javascript/utils/money.js";
 console.log("test suits: formate currency");
 if(formatCurrency(2095)==='20.95'){
   console.log("test passed");
