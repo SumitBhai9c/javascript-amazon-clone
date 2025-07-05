@@ -35,11 +35,41 @@ class Clothing extends Product{
   }
 };
 
+// About the `this` keyword in JavaScript
+/*
+const date=new Date();
+console.log(date);
+console.log(date.toLocaleDateString());
+console.log(date.toLocaleTimeString());
 
+*/
+/*
+console.log(this);  //this will give undefined or give the reference of your window object in a browser environment
+const object2={
+  b:2,
+  a:this.b  // this will be undefined because object2 is not yet defined
+}*/
 
+/*
+function logThis(){
+  console.log(this);// This will also give undefined because it is not inside an object
+}
+logThis();
+logThis.call('Sumit'); // This will give 'Sumit' because we are using call method to set the context of this to 'Sumit'
+const object3={
+  method1() {
+    console.log(this);// This will give the reference of object3
+  },
+  method2: () => {
+    console.log(this);// This will give the reference of the global object (or undefined in strict mode)
+  }
+};
 
+  
+object3.method1();
+object3.method2();
 
-
+*/
 
 export const products = [
   {
