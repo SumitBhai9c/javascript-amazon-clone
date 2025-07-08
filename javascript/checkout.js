@@ -2,14 +2,22 @@ import { loadProductFetch, loadProducts } from "../data/products.js";
 import { renderOrderSummary } from "./checkout/orderSummary.js";
 import { renderPaymentSummary } from "./checkout/paymentSummary.js";
 // import '../data/backend-practice.js';
-
-
+async function loadpage(){
+  await loadProductFetch();
+  renderOrderSummary();
+  renderPaymentSummary();
+}
+loadpage();
+  
+  
+/*
 Promise.all([
   loadProductFetch()
 ]).then(() => {
   renderOrderSummary();
   renderPaymentSummary();
 });
+*/
 /*
 new Promise((resolve) => {
   console.log("Loading products...");
