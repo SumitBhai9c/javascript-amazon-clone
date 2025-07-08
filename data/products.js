@@ -83,9 +83,12 @@ const promise= fetch('https://supersimplebackend.dev/products').then((response)=
 });
 console.log('load products');
 
+}).catch((error)=>{
+  console.log('unexpected error please try again later'); 
 })
 return promise;
 }
+loadProductFetch();
   
 /*
 loadProductFetch().then(()=>{
@@ -104,8 +107,11 @@ export function loadProducts(fun) {
 });
 console.log('load products');
 fun();
+})
+xhr.addEventListener('error',(error)=>{
+  console.log('unexpected error please try again later');
+})
   
-  })
   xhr.open('GET','https://supersimplebackend.dev/products');
   xhr.send();
 }

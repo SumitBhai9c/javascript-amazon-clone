@@ -3,9 +3,14 @@ import { renderOrderSummary } from "./checkout/orderSummary.js";
 import { renderPaymentSummary } from "./checkout/paymentSummary.js";
 // import '../data/backend-practice.js';
 async function loadpage(){
-  await loadProductFetch();
+  try {
+    // throw 'error';
+    await loadProductFetch();
+  } catch (error) {
+     console.log('unexpected error please try again later');
+  }
   renderOrderSummary();
-  renderPaymentSummary();
+  renderPaymentSummary(); 
 }
 loadpage();
   
